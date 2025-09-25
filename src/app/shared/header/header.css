@@ -1,0 +1,140 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+}
+
+body {
+  text-align: center;
+  background-color: #34495e;
+}
+
+.header-container {
+  margin-bottom: 20px;
+  text-align: center;
+}
+h1 {
+  font-weight: 100;
+  font-size: 32px;
+  padding: 40px;
+  color: #fff;
+}
+
+#breadcrumb {
+  list-style: none;
+  display: inline-block; 
+  padding-left: 0; /* éviter padding par défaut */
+}
+
+/* icône dans breadcrumb */
+#breadcrumb .icon {
+  font-size: 14px;
+}
+
+/* li flottants */
+#breadcrumb li {
+  float: left;
+}
+
+/* style général des liens */
+#breadcrumb li a {
+  color: #fff;
+  display: block;
+  background:#CC6666;
+  text-decoration: none;
+  position: relative;
+  height: 60px;
+  line-height: 60px;
+  padding: 0 10px 0 5px;
+  text-align: center;
+  margin-right: 23px;
+  width: 150px;
+}
+
+/* style des li pairs */
+#breadcrumb li:nth-child(even) a {
+  background-color:#8F3F3F;
+}
+
+/* pseudo avant/après des liens li pairs */
+#breadcrumb li:nth-child(even) a::before {
+  border-color:#8F3F3F;
+  border-left-color: transparent;
+}
+
+#breadcrumb li:nth-child(even) a::after {
+  border-left-color:#8F3F3F;
+}
+
+/* premier lien - padding à gauche + bord arrondi à gauche + retirer bord avant */
+#breadcrumb li:first-child a {
+  padding-left: 15px;
+  border-radius: 4px 0 0 4px;
+}
+
+#breadcrumb li:first-child a::before {
+  border: none;
+}
+
+/* dernier lien - padding à droite + bord arrondi à droite + retirer bord après */
+#breadcrumb li:last-child a {
+  padding-right: 15px;
+  border-radius: 0 4px 4px 0;
+}
+
+#breadcrumb li:last-child a::after {
+  border: none;
+}
+
+/* pseudo éléments communs */
+#breadcrumb li a::before,
+#breadcrumb li a::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  border: 0 solid#CC6666;
+  border-width: 30px 15px;
+  width: 0;
+  height: 0;
+}
+
+#breadcrumb li a::before {
+  left: -30px;
+  border-left-color: transparent;
+}
+
+#breadcrumb li a::after {
+  left: 100%;
+  border-color: transparent;
+  border-left-color:#CC6666;
+}
+
+/* hover sur lien */
+#breadcrumb li a:hover {
+  background-color:#CC6666;
+}
+
+#breadcrumb li a:hover::before {
+  border-color:#CC6666;
+  border-left-color: transparent;
+}
+
+#breadcrumb li a:hover::after {
+  border-left-color:#CC6666;
+}
+
+/* active sur lien */
+#breadcrumb li a:active {
+  background-color:#8F3F3F;
+}
+
+#breadcrumb li a:active::before {
+  border-color:#8F3F3F;
+  border-left-color: transparent;
+}
+
+#breadcrumb li a:active::after {
+  border-left-color:#8F3F3F;
+}

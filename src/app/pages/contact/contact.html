@@ -1,0 +1,68 @@
+<div class="contact-container">
+  <h1>Contact us !</h1>
+
+  <div class="content">
+    <p>You can contact us if you need</p>
+
+    <div class="contact-info">
+      <h2>contact information</h2>
+      <div class="feedback-input">
+        <p><strong>Email:</strong> contact@example.com</p>
+        <p><strong>Phone:</strong> +33 1 23 45 67 89</p>
+        <p><strong>Address:</strong> 123 Rue de l'Exemple, 75000 Paris</p>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <h2>contact form</h2>
+      <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <input
+            type="text"
+            id="name"
+            formControlName="name"
+            class="feedback-input"
+            placeholder="Votre nom"
+            required
+          />
+          @if(contactForm.get('name')?.invalid && contactForm.get('name')?.touched) {
+          @if(contactForm.get('name')?.errors?.['required']) {
+          <div class="error-message">Name is required.</div>
+          } @if(contactForm.get('name')?.errors?.['minlength']) {
+          <div class="error-message">Name must be at least 2 characters long.</div>
+          } }
+        </div>
+
+        <div class="form-group">
+          <input
+            type="email"
+            id="email"
+            formControlName="email"
+            class="feedback-input"
+            placeholder="Votre email"
+            required
+          />
+          @if(contactForm.get('email')?.invalid && contactForm.get('email')?.touched) {
+          @if(contactForm.get('email')?.errors?.['required']) {
+          <div class="error-message">Email is required.</div>
+          } @if(contactForm.get('email')?.errors?.['emailEni']) {
+          <div class="error-message">Email must end by "@eni.fr"</div>
+          } }
+        </div>
+
+        <div class="form-group">
+          <textarea
+            id="message"
+            formControlName="message"
+            rows="5"
+            class="feedback-input"
+            placeholder="Votre message"
+            required
+          ></textarea>
+        </div>
+
+        <button type="submit">Sent</button>
+      </form>
+    </div>
+  </div>
+</div>

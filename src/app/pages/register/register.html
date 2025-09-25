@@ -1,0 +1,12 @@
+<div>
+  <h2>Register</h2>
+  <form>
+    <label for="email">Email:</label>
+    <input #inputName type="text" name="email" required />
+
+    <label for="password">Password:</label>
+    <input #inputPassword type="password" name="password" required />
+
+    <button (click)="onSubmit(inputName.value, inputPassword.value)">Register</button>
+  </form>
+</div>
