@@ -24,4 +24,9 @@ export const routes: Routes = [
   { path: 'register', component: Register },
   { path: '**', component: NotFound },
   { path: 'logout', component: Login },
+
+  {
+    path: 'heroes',
+    loadChildren: () => import('./pages/heroes/heroes.route').then((m) => m.HEROES_ROUTES),
+  },
 ];

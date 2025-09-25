@@ -1,0 +1,14 @@
+<p>heroes works!</p>
+<nav>
+ 
+        @defer (on timer (2000ms)) {
+            @for (hero of heroes; track hero.id) {
+                <p><!--<a routerLink="/id/{{ hero.id }}.json">-->{{ hero.name }}<!--</a>--></p>
+            } @empty {
+                <p>This hero doesn't exist</p>
+            }
+        } @placeholder {
+            <p>Loading...</p>
+        }
+
+</nav>
